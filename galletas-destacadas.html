@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galletas destacadas · Chucherías Blas</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:10px;font-family:"Fredoka","Trebuchet MS",Arial,sans-serif;background:#fff}
+.zona{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1100px;margin:0 auto}
+.banda{position:relative;overflow:hidden;border-radius:22px;min-height:430px}
+.vivo,.vivo>*{position:absolute}
+.vivo{inset:0;pointer-events:none}
+.tx{position:relative;z-index:5;text-align:center;padding:0 18px}
+.tx h2{margin:0 0 4px;font-size:clamp(30px,4vw,44px);font-weight:700;line-height:1.05}
+.tx p{margin:0 auto 14px;font-size:clamp(16px,1.8vw,19px);max-width:30ch}
+.ver{display:inline-block;padding:10px 26px;border-radius:30px;font:inherit;font-weight:700;font-size:17px;text-decoration:none}
+.ver:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.fl{display:block;width:100%;animation:flota 5s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+
+/* ===== PLAYA ===== */
+.playa{background:#f9e8cc}
+.playa .tx{position:absolute;left:0;right:0;bottom:0;padding-bottom:22px;color:#17604a}
+.playa .ver{background:#17604a;color:#fff}
+.arena{left:0;right:0;bottom:0;height:34%;background:#efd08a;border-top:6px solid #e3be72}
+.mar{right:0;bottom:34%;width:62%;height:70px;background:repeating-linear-gradient(90deg,#45b4e0 0 40px,#5cc4ec 40px 80px);border-radius:70px 0 0 0;border-bottom:7px solid #fff;overflow:hidden}
+.mar i{position:absolute;inset:0;background:radial-gradient(circle at 20px 0,#fff8 0 8px,#0000 9px) 0 22px/60px 30px repeat-x;animation:ola 3s ease-in-out infinite alternate}
+@keyframes ola{to{transform:translateX(-30px)}}
+.palma{left:6px;top:0;width:96px}
+.cre{left:20%;top:30px;width:58%}
+
+/* ===== MESA ===== */
+.mesa{background:#f9e4ec}
+.mesa .tx{padding-top:26px;color:#8a2b4f}
+.mesa .ver{background:#a8375e;color:#fff}
+.mantel{left:0;right:0;bottom:0;height:62%;border-top:12px solid #a8375e;background:conic-gradient(#f4b6cb 25%,#e88db0 0 50%,#f4b6cb 0 75%,#e88db0 0) 0 0/56px 56px}
+.plato{height:34px;border-radius:50%;background:#fff;box-shadow:0 6px 0 #d9cfd4,0 12px 14px #8a2b4f33}
+.p1{left:5%;bottom:16%;width:96px}.p2{right:5%;bottom:16%;width:96px}.p3{left:50%;bottom:11%;width:150px;margin-left:-75px;height:44px}
+.pri{left:50%;bottom:17%;width:158px;margin-left:-79px}
+.taza{right:calc(5% + 34px);bottom:calc(16% + 14px);width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid #fff;box-shadow:inset 0 0 0 8px #5b3216,0 3px 0 #d9cfd4}
+.taza::after{content:"";position:absolute;left:4px;top:-24px;width:8px;height:18px;border-radius:8px;border-left:3px solid #fff;animation:humo 2s ease-in-out infinite}
+@keyframes humo{50%{transform:translateY(-6px);opacity:.3}}
+
+/* ===== JURÁSICO ===== */
+.jura{grid-column:1/-1;background:#17300c;min-height:380px}
+.jura .tx{position:absolute;left:0;top:0;bottom:0;width:36%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#e8edc8}
+.jura h2{color:#f0c040}
+.jura .ver{background:#f0c040;color:#3b1708}
+.sol{left:46%;top:26px;width:44px;height:44px;border-radius:50%;background:#f0a030}
+.volcan{left:36%;bottom:0;width:240px;height:160px;background:#6b1a1a;clip-path:polygon(0 100%,38% 10%,62% 10%,100% 100%)}
+.volcan::after{content:"";position:absolute;inset:0;background:#ff8a2a;clip-path:polygon(38% 10%,62% 10%,58% 28%,50% 62%,42% 28%)}
+.pino{bottom:0;width:36px;height:60px;background:#2f8f3a;clip-path:polygon(50% 0,100% 55%,76% 55%,100% 100%,0 100%,24% 55%,0 55%)}
+.aba{right:2%;top:50px;width:58%}
+.ascua{left:calc(36% + 112px);bottom:150px;width:12px;height:12px;border-radius:50%;background:#ff9a2a;opacity:0}
+.ptero{top:34px;left:-90px;width:80px;opacity:0}
+.ptero svg{display:block;animation:aletea .5s ease-in-out infinite alternate;transform-origin:50% 60%}
+@keyframes aletea{to{transform:scaleY(.55)}}
+.hoja{bottom:0;width:90px}.h1{left:-8px}.h2{right:-8px;transform:scaleX(-1)}
+
+/* ===== ANIMACIÓN (solo con .go; sin JS todo queda visible y quieto) ===== */
+.go .vivo{animation:salida 18s linear both}
+@keyframes salida{0%,92%{opacity:1}100%{opacity:0}}
+.go .pop{animation:pop .7s cubic-bezier(.2,1.5,.4,1) var(--d,0s) both}
+.go .sube{animation:sube 1.2s ease-out var(--d,0s) both}
+.go .izq{animation:izq 1.4s cubic-bezier(.2,.8,.3,1) var(--d,0s) both}
+.go .der{animation:der 1.4s cubic-bezier(.2,.8,.3,1) var(--d,0s) both}
+.go .cae{animation:cae 1s cubic-bezier(.3,1.3,.5,1) var(--d,0s) both}
+.go .entra{animation:entra 2s ease-out var(--d,0s) both}
+.go .ascua{animation:lanza 2.4s ease-out var(--d,0s) forwards}
+.go .ptero{animation:cruza 5s linear var(--d,0s) forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
+@keyframes sube{0%{opacity:0;transform:translateY(100%)}100%{opacity:1;transform:none}}
+@keyframes izq{0%{opacity:0;transform:translateX(-130%) rotate(-30deg)}100%{opacity:1;transform:none}}
+@keyframes der{0%{opacity:0;transform:translateX(100%)}100%{opacity:1;transform:none}}
+@keyframes cae{0%{opacity:0;transform:translateY(-260px) rotate(14deg)}100%{opacity:1;transform:none}}
+@keyframes entra{0%{opacity:0;transform:translateX(30%) scale(.8)}100%{opacity:1;transform:none}}
+@keyframes lanza{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx,0),-200px) scale(.3)}}
+@keyframes cruza{0%{opacity:1;left:-90px}100%{opacity:1;left:100%}}
+
+@media(max-width:640px){
+ .zona{grid-template-columns:1fr}.banda{min-height:440px}
+ .jura{min-height:520px}.jura .tx{position:relative;width:100%;padding-top:26px;bottom:auto}
+ .aba{width:92%;right:4%;top:auto;bottom:70px}.volcan{left:2%;width:170px;height:110px}.ascua{left:calc(2% + 78px);bottom:104px}
+ .sol{left:auto;right:20px}
+}
+@media(prefers-reduced-motion:reduce){.fl,.mar i,.taza::after{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hoja" viewBox="0 0 200 200"><path fill="#4f9a1e" d="M100 200C96 140 70 110 10 90c40-6 70 6 90 40C95 90 110 50 150 20c-18 40-20 80-4 110 10-20 30-30 54-34-30 14-40 50-40 104z"/></symbol></svg>
+<div class="zona">
+
+<section class="banda playa">
+  <div class="vivo">
+    <div class="arena"></div>
+    <div class="mar der" style="--d:2s"><i></i></div>
+    <svg class="palma pop" style="--d:1s;transform-origin:20% 100%" viewBox="0 0 96 160" aria-hidden="true"><path d="M18 160c4-50 6-90 22-120" stroke="#7a4a1e" stroke-width="9" fill="none" stroke-linecap="round"/><g fill="#3d9a3a"><path d="M40 38C20 14-8 20-12 40 12 26 26 28 40 38z"/><path d="M40 38C46 8 70 0 96 14 70 14 56 24 40 38z"/><path d="M40 38C70 30 96 48 100 70 80 54 58 48 40 38z"/><path d="M40 38C28 56 4 62-8 84 8 66 26 56 40 38z"/></g></svg>
+    <div class="cre izq" style="--d:3.5s"><img class="fl" src="fotos/Cremica.webp" alt="Galletas Cremica: Glucose, Koko y Malt &amp; Milk" width="800" height="669"></div>
+  </div>
+  <div class="tx"><h2>Cremica</h2><p>Galletas de coco, Glucose y Malt &amp; Milk.</p><a class="ver" data-k="coco" href="#">Ver galletas</a></div>
+</section>
+
+<section class="banda mesa">
+  <div class="vivo">
+    <div class="mantel"></div>
+    <div class="plato p1 pop" style="--d:.5s"></div>
+    <div class="plato p2 pop" style="--d:1s"></div>
+    <div class="plato p3 pop" style="--d:1.5s"></div>
+    <div class="pri cae" style="--d:3s"><img class="fl" src="fotos/Princesita.webp" alt="Galletas saladitas Princesita Saltinas" width="700" height="495"></div>
+    <div class="taza pop" style="--d:5s"></div>
+  </div>
+  <div class="tx"><h2>Princesita</h2><p>Galletas saladitas, perfectas para la mesa.</p><a class="ver" data-k="princesita" href="#">Ver galletas</a></div>
+</section>
+
+<section class="banda jura">
+  <div class="vivo">
+    <div class="sol"></div>
+    <div class="volcan sube" style="--d:1s"></div>
+    <div class="pino pop" style="left:50%;--d:2.4s"></div><div class="pino pop" style="left:56%;height:80px;width:46px;--d:2.7s"></div>
+    <div class="pino pop" style="left:64%;--d:3s"></div><div class="pino pop" style="left:72%;height:76px;width:44px;--d:3.3s"></div>
+    <div class="pino pop" style="left:80%;--d:3.6s"></div><div class="pino pop" style="left:87%;height:70px;width:40px;--d:3.9s"></div>
+    <div class="aba entra" style="--d:2s"><img class="fl" src="fotos/Dino.webp" alt="Galletas Dino: chocolate, duplex, fresa y vainilla" width="1500" height="493"></div>
+    <div class="ptero" style="--d:4s"><svg viewBox="0 0 80 40"><path fill="#8a5a2b" d="M0 18Q20 0 40 16Q60 0 80 18Q60 14 44 34L40 24 36 34Q20 14 0 18Z"/></svg></div>
+    <div class="ascua" style="--d:6s;--dx:-30px"></div><div class="ascua" style="--d:6.4s;--dx:40px"></div><div class="ascua" style="--d:6.8s;--dx:90px"></div>
+    <div class="ascua" style="--d:9s;--dx:10px"></div><div class="ascua" style="--d:9.4s;--dx:-50px"></div><div class="ascua" style="--d:9.8s;--dx:70px"></div>
+    <svg class="hoja h1"><use href="#hoja"/></svg><svg class="hoja h2"><use href="#hoja"/></svg>
+  </div>
+  <div class="tx"><h2>Galletas Dino</h2><p>Chocolate, Duplex, Fresa y Vainilla. Seis galletas por paquete.</p><a class="ver" data-k="dino" href="#">Ver galletas</a></div>
+</section>
+
+</div>
+<script>
+/* Pega aquí la dirección de la página de Galletas en Google Sites. Un botón sin dirección se oculta.
+   Se abre en pestaña nueva porque Google Sites bloquea "_top" dentro de bloques incrustados. */
+const LINKS = { coco: "", princesita: "", dino: "" };
+document.querySelectorAll(".ver").forEach(a => {
+  const u = LINKS[a.dataset.k];
+  if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener"; } else a.style.display = "none";
+});
+/* La escena se repite cada 18 s (igual que la duración de "salida" en el CSS) */
+function ciclo() { document.querySelectorAll(".banda").forEach(b => { b.classList.remove("go"); void b.offsetWidth; b.classList.add("go"); }); }
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { ciclo(); setInterval(ciclo, 18000); }
+</script>
+</body>
+</html>
