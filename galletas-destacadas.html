@@ -59,7 +59,7 @@ body{margin:0;padding:10px;font-family:"Fredoka","Trebuchet MS",Arial,sans-serif
 @keyframes aletea{to{transform:scaleY(.55)}}
 .hoja{bottom:0;width:90px}.h1{left:-8px}.h2{right:-8px;transform:scaleX(-1)}
 
-/* ===== ANIMACIÓN (solo con .go; sin JS todo queda visible y quieto) ===== */
+/* ===== ANIMACIÓN ===== */
 .go .vivo{animation:salida 18s linear both}
 @keyframes salida{0%,92%{opacity:1}100%{opacity:0}}
 .go .pop{animation:pop .7s cubic-bezier(.2,1.5,.4,1) var(--d,0s) both}
@@ -121,25 +121,22 @@ body{margin:0;padding:10px;font-family:"Fredoka","Trebuchet MS",Arial,sans-serif
     <div class="pino pop" style="left:50%;--d:2.4s"></div><div class="pino pop" style="left:56%;height:80px;width:46px;--d:2.7s"></div>
     <div class="pino pop" style="left:64%;--d:3s"></div><div class="pino pop" style="left:72%;height:76px;width:44px;--d:3.3s"></div>
     <div class="pino pop" style="left:80%;--d:3.6s"></div><div class="pino pop" style="left:87%;height:70px;width:40px;--d:3.9s"></div>
-    <div class="aba entra" style="--d:2s"><img class="fl" src="fotos/Dino.webp" alt="Galletas Dino: chocolate, duplex, fresa y vainilla" width="1500" height="493"></div>
+    <div class="aba entra" style="--d:2s"><img class="fl" src="fotos/Dino.webp" alt="Galletas Dino: vainilla, chocolate, duplex y fresa" width="1500" height="493"></div>
     <div class="ptero" style="--d:4s"><svg viewBox="0 0 80 40"><path fill="#8a5a2b" d="M0 18Q20 0 40 16Q60 0 80 18Q60 14 44 34L40 24 36 34Q20 14 0 18Z"/></svg></div>
     <div class="ascua" style="--d:6s;--dx:-30px"></div><div class="ascua" style="--d:6.4s;--dx:40px"></div><div class="ascua" style="--d:6.8s;--dx:90px"></div>
     <div class="ascua" style="--d:9s;--dx:10px"></div><div class="ascua" style="--d:9.4s;--dx:-50px"></div><div class="ascua" style="--d:9.8s;--dx:70px"></div>
     <svg class="hoja h1"><use href="#hoja"/></svg><svg class="hoja h2"><use href="#hoja"/></svg>
   </div>
-  <div class="tx"><h2>Galletas Dino</h2><p>Chocolate, Duplex, Fresa y Vainilla. Seis galletas por paquete.</p><a class="ver" data-k="dino" href="#">Ver galletas</a></div>
+  <div class="tx"><h2>Galletas Dino</h2><p>Sabores vainilla, chocolate, duplex y fresa.</p><a class="ver" data-k="dino" href="#">Ver galletas</a></div>
 </section>
 
 </div>
 <script>
-/* Pega aquí la dirección de la página de Galletas en Google Sites. Un botón sin dirección se oculta.
-   Se abre en pestaña nueva porque Google Sites bloquea "_top" dentro de bloques incrustados. */
 const LINKS = { coco: "", princesita: "", dino: "" };
 document.querySelectorAll(".ver").forEach(a => {
   const u = LINKS[a.dataset.k];
   if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener"; } else a.style.display = "none";
 });
-/* La escena se repite cada 18 s (igual que la duración de "salida" en el CSS) */
 function ciclo() { document.querySelectorAll(".banda").forEach(b => { b.classList.remove("go"); void b.offsetWidth; b.classList.add("go"); }); }
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { ciclo(); setInterval(ciclo, 18000); }
 </script>
